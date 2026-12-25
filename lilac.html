@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Play me</title>
+<style>
+:root{color-scheme:light;--w:min(60vw,290px,36svh);--red:#d3222f;--dark:#8e0f1d;--deep:#0c3238;--ivory:#f6edd8;--wood:#35201b;--glow:#ffd166}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:var(--deep);color:var(--ivory);font:500 17px/1.4 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+[hidden]{display:none!important}
+#guitar{height:100svh;display:flex;flex-direction:column;align-items:center;position:relative;user-select:none;-webkit-user-select:none}
+#body{position:absolute;left:50%;bottom:86px;width:calc(var(--w)*1.6);height:calc(var(--w)*1.62);margin-left:calc(var(--w)*-.8);overflow:visible}
+#head{position:relative;width:var(--w);height:clamp(70px,13svh,104px);flex:none;margin-top:10px;display:grid;grid-template-columns:repeat(6,1fr)}
+#head svg{position:absolute;left:-14%;width:128%;top:0;height:100%;overflow:visible}
+#neck{position:relative;z-index:1;width:var(--w);flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;background:var(--wood);box-shadow:-3px 0 var(--ivory),3px 0 var(--ivory)}
+#guitar .key{position:relative;border-bottom:3px solid #c9c6bb;z-index:3}
+#guitar .open{border-bottom:7px solid var(--ivory)}
+#guitar .last{border-bottom:0}
+#guitar .key::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;opacity:0;transition:opacity .15s}
+#guitar .hit::after{background:var(--ivory);opacity:.9}
+#guitar .next::after{background:var(--glow);opacity:1;box-shadow:0 0 0 6px #ffd16655;animation:beat 1s ease-in-out infinite alternate}
+#guitar .next.hit::after{background:#fff;box-shadow:0 0 0 12px #ffffff55}
+@keyframes beat{to{transform:scale(1.18)}}
+.inlay{position:absolute;left:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#e9e2cf;opacity:.55}
+#hole{position:relative;width:calc(var(--w)*.94);height:calc(var(--w)*.94);flex:none;margin:4px 0 calc(var(--w)*.24)}
+#bridge{position:absolute;left:50%;bottom:calc(86px + var(--w)*.09);width:calc(var(--w)*1.06);height:calc(var(--w)*.1);margin-left:calc(var(--w)*-.53);background:var(--wood);border-top:4px solid var(--ivory);border-radius:3px 3px 10px 10px}
+#hole svg{width:100%;height:100%;display:block}
+#strings{position:absolute;top:26px;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);bottom:calc(86px + var(--w)*.13);pointer-events:none;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);justify-items:center}
+#strings i{height:100%;background:linear-gradient(90deg,#fff6df,#b99a62)}
+#strings .buzz{animation:buzz .07s linear 7 alternate}
+@keyframes buzz{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+#bar{height:86px;flex:none;width:min(94vw,400px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+#msg{margin:0;height:26px;font-size:16px}
+#tools{display:flex;gap:8px;align-items:center}
+#tools button{min-width:44px;height:44px;border-radius:22px;padding:0 14px;border:1.5px solid #f6edd866}
+#tools button:disabled{opacity:.4;cursor:default}
+#tools button:not(:disabled).pg{background:var(--ivory);color:var(--deep)}
+#start,#page{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0a262bd9;padding:16px}
+#start{width:100%;text-align:center;align-content:center;gap:14px}
+#start b{font-size:clamp(38px,11vw,58px);line-height:1.05;font-weight:600}
+#start span{max-width:18em}
+#start em{font-style:normal;border-radius:26px;background:var(--glow);color:#2b1d00;padding:12px 26px;margin-top:10px}
+#page{align-content:center;gap:14px}
+#sheet{width:min(92vw,560px);max-height:calc(100svh - 110px);overflow:auto;background:#fffaf0;color:#1b3337;border-radius:4px;animation:rise .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(38svh) scale(.25);opacity:0}}
+#sheet img{display:block;width:100%}
+#sheet p{margin:0;padding:34px 28px;white-space:pre-line;font-size:19px;line-height:1.6;min-height:46svh}
+#shut{height:48px;border-radius:24px;padding:0 26px;background:var(--glow);color:#2b1d00}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="guitar">
+  <svg id="body" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><radialGradient id="burst" cx=".5" cy=".6" r=".62"><stop offset=".45" stop-color="#e02c38"/><stop offset="1" stop-color="#8e0f1d"/></radialGradient></defs>
+    <path d="M70 5C34-4 13 22 14 62 15 98 33 108 33 136 33 164 3 172 3 222 3 274 56 297 150 297S297 274 297 222C297 172 267 164 267 136 267 108 285 98 286 62 287 22 266-4 230 5Z" fill="url(#burst)" stroke="#f6edd8" stroke-width="4" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div id="head"><svg viewBox="0 0 128 40" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#f6edd8"><rect x="-6" y="5" width="14" height="6" rx="3"/><rect x="-5" y="16" width="14" height="6" rx="3"/><rect x="-3" y="27" width="14" height="6" rx="3"/><rect x="120" y="5" width="14" height="6" rx="3"/><rect x="119" y="16" width="14" height="6" rx="3"/><rect x="117" y="27" width="14" height="6" rx="3"/></g>
+    <path d="M4 3Q34 0 64 3 94 0 124 3L114 40H14Z" fill="#b71826" stroke="#f6edd8" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  </svg></div>
+  <div id="neck"></div>
+  <div id="hole"><svg viewBox="-100 -100 200 200" aria-hidden="true">
+    <circle r="98" fill="#f6edd8"/><circle r="94" fill="#0c3238"/><circle r="90" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="5 4"/><circle r="85" fill="#f6edd8"/><circle r="82" fill="#071a1e"/>
+    <clipPath id="lit"><path id="phase"/></clipPath>
+    <g clip-path="url(#lit)"><circle r="78" fill="#f3efdf"/><g fill="#d5d0bd"><circle cx="-28" cy="-30" r="19"/><circle cx="14" cy="-44" r="10"/><circle cx="34" cy="-6" r="15"/><circle cx="-38" cy="18" r="11"/><circle cx="2" cy="30" r="20"/><circle cx="42" cy="38" r="8"/><circle cx="-14" cy="62" r="7"/></g></g>
+  </svg></div>
+  <div id="bridge"></div>
+  <div id="strings" aria-hidden="true"></div>
+  <div id="bar"><p id="msg" aria-live="polite"></p><div id="tools"></div></div>
+</main>
+<button id="start"><b id="hello"></b><span id="how"></span><em>Pick up the guitar</em></button>
+<div id="page" role="dialog" aria-label="Letter page" hidden><div id="sheet"></div><button id="shut">Keep playing</button></div>
+
+<script>
+/* ========== PARISA: CHANGE THESE ========== */
+const LETTER = {
+  hello: 'Hi Sonny',
+  how: 'I wrote you back, but you have to play for it. When a few notes glow together, tap any one to strum them all.',
+  ending: 'Full moon. The whole letter is yours.',
+
+  // Each line of the song unlocks one page.
+  // Notes are written like guitar tab: string-fret.
+  // String 1 is the thinnest, 6 is the thickest. Fret 0 is an open string.
+  // Join notes with + to strum them together as one chord: 4-2+3-0+2-1. Start with ~ for a slow, rolled strum.
+  // This song is "Lilac Wine". The thickest string is tuned down to D, like in the tab.
+  // For a handwritten page, use {img: 'page1.jpg'} instead of {text: '...'}.
+  capo: 0,
+  lines: [
+    {notes: '~6-5+5-5+4-5+3-3+2-3+1-3 ~5-6+4-5+3-3+2-4 ~5-5+4-4+3-5+2-3 ~5-0+4-5+3-5+2-4 ~5-5+4-4+3-5+2-3 ~6-5+5-5+4-5+3-3+2-3 ~5-6+4-5+3-3+2-4 ~5-0+4-5+3-5+2-4 ~5-5+4-4+3-5+2-3', page: {text: 'Page 1 goes here.'}},
+    {notes: '~4-5+3-3+2-3+1-3 4-3+3-4+2-3+1-4 4-5+3-5+2-5 4-5+2-4+1-3 ~4-5+3-3+2-3+1-3 4-3+3-4+2-3+1-4 ~4-5+3-5+2-5+1-3 ~5-0+4-5+3-5+2-4 5-5+4-5 5-5+4-4', page: {text: 'Page 2 goes here.'}},
+    {notes: '5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 6-3+5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 5-5+4-5+3-4+2-3+1-3 4-2+3-0+2-1+1-0 4-2+3-0+2-1+1-0 4-2+3-0+2-1+1-0 4-2+3-0+2-1+1-0 4-0+3-2+2-1+1-2 4-0+3-2+2-1+1-2 4-0+3-2+2-1+1-2 4-0+3-2+2-1+1-2', page: {text: 'Page 3 goes here.'}},
+    {notes: '3-0+2-1+1-0 4-2 3-0+2-1+1-0 4-2 3-0+2-1+1-0 4-2 3-0+2-1+1-0 4-2 3-2+2-1+1-1 4-3 3-2+2-1+1-1 4-3 3-4+2-3+1-3 4-0 3-4+2-3+1-3 4-0 ~4-2+3-0+2-1+1-0', page: {text: 'Page 4 goes here.'}}
+  ]
+};
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+const OPEN = {1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 38};      // pitch of each open string
+const pitch = (string, fret) => OPEN[string] + LETTER.capo + fret;
+const song = LETTER.lines.map(l => l.notes.trim().split(/\s+/).map(step => {
+  const chord = step.replace('~', '').split('+').map(n => n.split('-').map(Number));
+  chord.slow = step[0] === '~';
+  return chord;                                               // a single note is just a chord of one
+}));
+const total = song.flat().length;
+const FRETS = Math.max(4, ...song.flat(2).map(n => n[1]));   // the neck grows if the song needs it
+
+let line = 0, note = 0;        // where he is in the song
+let hints = true, busy = false;
+let audio, output, sounds = {};
+
+/* ---- build the guitar ---- */
+const cells = {};
+for (let fret = 0; fret <= FRETS; fret++) {
+  for (let string = 6; string >= 1; string--) {
+    const b = document.createElement('button');
+    b.className = 'key' + (fret === 0 ? ' open' : fret === FRETS ? ' last' : '');
+    b.setAttribute('aria-label', 'String ' + string + (fret ? ', fret ' + fret : ', open'));
+    b.onpointerdown = () => play(string, fret);
+    b.onclick = e => { if (e.detail === 0) play(string, fret); };   // keyboard
+    cells[string + '-' + fret] = b;
+    $(fret === 0 ? 'head' : 'neck').append(b);
+  }
+}
+[3, 5, 7, 9].filter(f => f <= FRETS).forEach(f => {
+  const dot = document.createElement('div');
+  dot.className = 'inlay'; dot.style.top = (f - .5) / FRETS * 100 + '%';
+  $('neck').append(dot);
+});
+const strings = {};
+for (let s = 6; s >= 1; s--) {
+  const i = document.createElement('i');
+  i.style.width = (1 + s * .5) + 'px';
+  strings[s] = i;
+  $('strings').append(i);
+}
+
+/* ---- sound: a plucked string made from a burst of noise that fades ---- */
+function pluck(midi, delay = 0, loud = .8) {
+  if (!audio) return;
+  if (!sounds[midi]) {
+    const rate = audio.sampleRate, freq = 440 * 2 ** ((midi - 69) / 12);
+    const buffer = audio.createBuffer(1, rate * 4 | 0, rate), out = buffer.getChannelData(0);
+    const period = rate / freq - .5, size = Math.floor(period), frac = period - size;
+    let smooth = 0;
+    for (let i = 0; i < out.length; i++) {
+      if (i <= size + 1) { smooth = smooth * .5 + (Math.random() * 2 - 1) * .5; out[i] = smooth; }
+      else {
+        const at = k => out[i - size - k] || 0;
+        const a = at(0) * (1 - frac) + at(1) * frac, b = at(1) * (1 - frac) + at(2) * frac;
+        out[i] = .997 * (a + b) / 2;
+      }
+    }
+    for (let i = 0, n = rate * .3 | 0; i < n; i++) out[out.length - 1 - i] *= i / n;
+    sounds[midi] = buffer;
+  }
+  const src = audio.createBufferSource(), vol = audio.createGain();
+  src.buffer = sounds[midi]; vol.gain.value = loud;
+  src.connect(vol).connect(output); src.start(audio.currentTime + delay);
+}
+
+/* ---- playing ---- */
+function play(string, fret) {
+  if (busy) return;
+  const want = line < song.length ? song[line][note] : [];
+  const right = want.length > 1 ? want.some(n => n[0] === string && n[1] === fret)      // any glowing note strums the chord
+                                : want.length === 1 && pitch(string, fret) === pitch(...want[0]);
+  const heard = right && want.length > 1 ? [...want].sort((a, b) => b[0] - a[0]) : [[string, fret]];
+  heard.forEach(([s, f], i) => {
+    const wait = i * (want.slow ? .075 : .022);
+    pluck(pitch(s, f), wait, heard.length > 1 ? .5 : .8);
+    setTimeout(() => {
+      const c = cells[s + '-' + f], st = strings[s];
+      c.classList.add('hit'); setTimeout(() => c.classList.remove('hit'), 160);
+      st.classList.remove('buzz'); void st.offsetWidth; st.classList.add('buzz');
+    }, wait * 1000);
+  });
+  if (!right) return;                                    // wrong note or finished: it sounds, nothing is lost
+  note++;
+  if (note === song[line].length) {
+    const done = line; line++; note = 0; busy = true;
+    setTimeout(() => { busy = false; openPage(done); }, 1000);
+  }
+  update();
+}
+
+function update() {
+  document.querySelectorAll('.next').forEach(c => c.classList.remove('next'));
+  const over = line >= song.length;
+  if (!over && hints && !busy) song[line][note].forEach(n => cells[n.join('-')].classList.add('next'));
+  $('msg').textContent = over ? LETTER.ending : 'Line ' + (line + 1) + ' of ' + song.length + ', note ' + (note + 1) + ' of ' + song[line].length;
+  $('tools').querySelectorAll('.pg').forEach((b, i) => b.disabled = i >= line);
+  moonTo((song.slice(0, line).flat().length + note) / total);
+}
+
+/* ---- the moon fills as he plays ---- */
+let shown = 0, goal = 0, raf;
+function drawMoon(t) {
+  const r = 78, x = Math.cos(Math.PI * t) * r;
+  $('phase').setAttribute('d', t <= 0 ? '' : `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(x)} ${r} 0 0 ${x > 0 ? 0 : 1} 0 ${-r}Z`);
+}
+function moonTo(t) {
+  goal = t; cancelAnimationFrame(raf);
+  (function step() {
+    shown += (goal - shown) * .12;
+    if (Math.abs(goal - shown) < .001) shown = goal;
+    drawMoon(shown);
+    if (shown !== goal) raf = requestAnimationFrame(step);
+  })();
+}
+
+/* ---- pages ---- */
+function openPage(i) {
+  const p = LETTER.lines[i].page, el = document.createElement(p.img ? 'img' : 'p');
+  if (p.img) { el.src = p.img; el.alt = 'Letter, page ' + (i + 1); } else el.textContent = p.text;
+  $('sheet').replaceChildren(el);
+  $('shut').textContent = line >= song.length ? 'Back to the guitar' : 'Keep playing';
+  $('page').hidden = false; $('shut').focus({preventScroll: true});
+  update();
+}
+$('shut').onclick = () => { $('page').hidden = true; };
+LETTER.lines.forEach((l, i) => {
+  const b = document.createElement('button');
+  b.className = 'pg'; b.textContent = i + 1; b.setAttribute('aria-label', 'Read page ' + (i + 1));
+  b.onclick = () => openPage(i); $('tools').append(b);
+});
+const h = document.createElement('button');
+h.textContent = 'Hints on';
+h.onclick = () => { hints = !hints; h.textContent = hints ? 'Hints on' : 'Hints off'; update(); };
+$('tools').append(h);
+
+/* ---- start (phones only allow sound after a tap) ---- */
+$('hello').textContent = LETTER.hello; $('how').textContent = LETTER.how;
+$('start').onclick = () => {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    output = audio.createDynamicsCompressor(); output.connect(audio.destination);   // keeps big chords from crackling
+  } catch (e) {}
+  $('start').hidden = true;
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) audio?.resume(); });
+update();
+</script>
+</body>
+</html>
